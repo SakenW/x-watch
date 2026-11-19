@@ -97,3 +97,5 @@ judge cron（agentTurn + trigger script，每5分钟评估）
 - 判定 LLM 无写权限（tools=read），防注入（推文是外部不可信内容）
 
 - **Chrome 整体卡死先测主进程再动扩展（v3.3，2026-10-15 22:15 降级事故）**：fetch 连续超时且杀掉 99.7% CPU 空转的 Aperitif 扩展渲染进程无效时，用 `timeout 15 osascript -e 'tell application "Google Chrome" to count windows'` 测主进程（挂起=整体卡死，本次 18:17 启动即卡死，疑似 opencli 扩展 1.0.24 落后 1.8.8 的更新检查诱发）；恢复路径：TERM 主进程 20s 无效则 KILL 全部 Chrome 进程 → `open -a "Google Chrome"` → 手动重跑 fetch 脚本（persistent 会话登录态在盘上存活）→ mv 落盘缓存；已核对中断窗口（20:49-22:23）零漏推
+
+- **网关重启未就绪会卡死 fetcher 隔离会话（v3.5，2026-11-06 降级事故）**：今晨网关重启后启动检查未完成，fetcher 07:34 那班报「Agent main has not completed startup inspection... Sessions remain unavailable」连续 error，缓存 01:19-07:44 断更约 6.4h 触发降级告警；Chrome/opencli 无辜（07:44 手动重抓秒级成功）。判定器现场自愈：手动重抓落盘 + 补判断更窗口 5 推（Jev 二次复核 P≤0.07 全无重置信号，零漏报）+ 双水位线推进至 2118473288368406582。fetcher 若持续报同错，按报错原文跑 openclaw doctor --fix 并重启网关
