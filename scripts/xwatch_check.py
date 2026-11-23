@@ -27,7 +27,7 @@ OPENCLI = "/opt/homebrew/bin/opencli"
 # 且 node formula 被 pin 无法 brew upgrade → opencli 全挂、缓存 09:04 起断更。
 # opencli 的 shebang 是 #!/usr/bin/env node（按 PATH 解析），这里把 OpenClaw 网关自带 node
 # （v26.12.1，与 opencli 2.0.2 已验证兼容；网关在跑则该目录必在）前置到 PATH，fetch 不再依赖 Homebrew node 健康度。
-_RUNTIME_NODE_BIN = "/Volumes/工作盘/_Codex/runtime/openclaw-node/node-v26.12.1-darwin-arm64/bin"
+_RUNTIME_NODE_BIN = "/Volumes/工作盘/.Codex/runtime/openclaw-node/node-v26.12.1-darwin-arm64/bin"
 if os.path.isdir(_RUNTIME_NODE_BIN):
     os.environ["PATH"] = _RUNTIME_NODE_BIN + os.pathsep + os.environ.get("PATH", "")
 TEXT_CAP = 800  # 单条推文文本截断上限，控 token
